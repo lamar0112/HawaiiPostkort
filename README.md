@@ -1,5 +1,7 @@
 # Hawaii Postkort
 
+**Live:** https://lamar0112.github.io/HawaiiPostkort/
+
 Én side fra et gruppeprosjekt i emnet **PRO105 Kreativt webprosjekt** ved Høyskolen Kristiania — et nettsted med interaktive "postkort" fra ulike delstater i USA. Gruppen bestod av 4 personer, og hver kodet sin egen delstat-side.
 
 **Denne repoen inneholder kun min egen side (Hawaii)** — ikke resten av gruppens nettsted, siden de andre sidene er kodet av navngitte medstudenter og ikke er mitt å publisere.
