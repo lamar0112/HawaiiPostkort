@@ -1,0 +1,148 @@
+<!--Kodet av Lamar-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hawaii Postkort</title>
+    <link rel="stylesheet" href="HawaiiReal.css" />
+  </head>
+  <body>
+    <!--Bakgrunns konteiner med bakgrunnsbilde-->
+    <div class="backgroundContainer">
+      <!-- animasjon med sol og skyer for bakgrunnsbildet -->
+      <div class="skyAnimationBox">
+        <img src="images/sun.png" alt="Sol" class="movingSun" />
+        <img src="images/cloud.png" alt="Sky 1" class="cloud cloud1" />
+        <img src="images/cloud.png" alt="Sky 2" class="cloud cloud2" />
+      </div>
+
+      <!--Konteiner som inneholder bak og foranpostkort-->
+      <div class="postcardsContainer">
+        <!--Bakgrunnskonvolutt (ligger bak)-->
+        <div class="envelope"></div>
+
+        <!-- Postkort (ligger foran) -->
+        <div class="postcard">
+          <!--Bilde av postkortfrimerke-->
+          <img
+            src="images/hawaiipostcardstamp.png"
+            alt="postcardstamp"
+            id="postcardStamp"
+          />
+          <!--Bilde som forstørrer tekst-->
+          <a href="#linkConnector" id="makeTextBiggerPic">
+            <img
+              src="images/makeTextBiggerPic.png"
+              alt="Click to enlarge text"
+              id="makeTextBiggerButton"
+            />
+          </a>
+
+          <!--Bilde av pil som indikerer at man skal trykke på flybilett-->
+          <img
+            src="images/goBackToHomePageArrow.png"
+            alt="ArrowPic"
+            id="arrowPic"
+          />
+
+          <!--Bilde av flybilett som sender deg tilbake til forsiden-->
+
+          <a href="Forside.html">
+            <img
+              src="images/norwayplaneticket.png"
+              alt="Norway"
+              id="planeTicket"
+            />
+          </a>
+
+          <!--Konteiner som har linjer og bilder som skal på postkortet-->
+          <div class="postcardContentContainer">
+            <p id="verticalStripe">
+              ____________________________________________
+            </p>
+            <img src="images/AlohaHawaii.png" alt="Aloha" id="alohaHawaiiPic" />
+
+            <p class="horizontalStripeLeft">Fra: Din favoritt elev Lamar</p>
+            <p class="horizontalStripeLeft">Til: Alexander and Eivind</p>
+
+            <img src="images/polaroid.png" alt="polaroid" id="polaroidPic" />
+
+            <p class="horizontalStripeRight">
+              ____________________________________ <br />
+              Reisen min til den sommerike Hawaii var fantastisk!
+            </p>
+            <ul class="horizontalStripeRight">
+              <li>Et par av mine favoritt aktiviteter var å:</li>
+              <li>
+                Surfe
+                <img
+                  src="images/surfboard.png"
+                  alt="surfBoard"
+                  id="surfBoard"
+                />
+              </li>
+              <li>Sole meg</li>
+              <li>Utforsk de vakre landskapene</li>
+            </ul>
+            <p class="horizontalStripeRight">
+              Jeg holdt på å få hefeslag siden tempraturen <br />
+              var så varm som 31°C
+              <br />
+            </p>
+            <p class="horizontalStripeRight">
+              Om dere også vil til et fantasisk og fit sted <br />
+              med mange aktiviteter om sommeren <br />
+              så er Hawaii det perfekte valget!
+              <br />
+            </p>
+            <p class="horizontalStripeRight">
+              FunFact: Barack Obama er født i Hawaii
+              <br />
+              ____________________________________
+            </p>
+          </div>
+          <!--Konteiner som gjør det lettere å lese teksten på postkortet-->
+          <div id="linkConnector" class="textHighlighter">
+            <div class="highligterContent">
+              <a href="#" class="closeButton">×</a>
+              <h3>Fra: Din favoritt elev</h3>
+              <h3>Til: Alexander and Eivind</h3>
+              <ul>
+                <li>Reisen min til den sommerike Hawaii var fantastisk!</li>
+                <li>Et par av mine favoritt aktiviteter var å:</li>
+              </ul>
+              <ol>
+                <li>Surfe</li>
+                <li>Sole meg</li>
+                <li>Utforsk de vakre landskapene</li>
+              </ol>
+              <ul>
+                <li>
+                  Jeg holdt på å få hefeslag siden tempraturen <br />
+                  var så varm som 31°C
+                </li>
+                <li>
+                  Om dere også vil til et fantasisk og fit sted <br />
+                  med mange aktiviteter om sommeren <br />
+                  så er Hawaii det perfekte valget!
+                </li>
+                <li>FunFact: Barack Obama er født i Hawaii</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Palmetre boks med btn klikk animasjon -->
+          <div class="palmTreeContainer">
+            <label class="coconutFallingFromPalmTree">
+              <input type="checkbox" />
+              <img src="images/beach.png" alt="StrandPalmtre" />
+              <span class="fallingCoconut"></span>
+              <!--her brukte jeg span tag istedenfor en div siden div ikke kan være i label tag (hjelp av chatgpt)-->
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

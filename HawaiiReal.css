@@ -1,0 +1,341 @@
+/*Kodet av Lamar Sadiqi*/
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Brush Script MT", cursive;
+}
+
+/* Bakgrunns konteiner med bakgrunnsbilde */
+.backgroundContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background: url("images/hawaiiBackground.png") center/cover no-repeat; /*Hjelp fra chatgpt*/
+  position: relative;
+  overflow: hidden;
+}
+
+/* animasjon med sol og skyer for bakgrunnsbildet */
+.skyAnimationBox {
+  position: absolute;
+  width: 100px;
+  height: 180px;
+  display: flex;
+  top: 10px;
+}
+
+/* sol med opp og ned animasjon */
+.movingSun {
+  width: 390px;
+  position: absolute;
+  left: -600px;
+  transform: translateX(-50%);
+  animation: moveSun 7s infinite linear;
+}
+/* Animasjoner for sol*/
+@keyframes moveSun {
+  0%,
+  100% {
+    top: 5px;
+  }
+  50% {
+    top: 30px;
+  }
+}
+
+/* Animasjon for å bevege skyer */
+.cloud {
+  width: 400px;
+  height: auto;
+  position: absolute;
+  top: 50px;
+  opacity: 0.8;
+}
+
+.cloud1 {
+  left: 10%;
+  animation: moveCloud1 10s infinite ease-in-out;
+}
+
+.cloud2 {
+  right: 10%;
+  animation: moveCloud2 15s infinite ease-in-out;
+}
+
+@keyframes moveCloud1 {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(50px);
+  }
+}
+
+@keyframes moveCloud2 {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-50px);
+  }
+}
+
+/* Konteiner som inneholder bak og foranpostkort- */
+.postcardsContainer {
+  position: relative;
+  width: 1100px;
+  height: 900px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Bakgrunnskonvolutt (ligger bak) */
+.envelope {
+  position: absolute;
+  width: 490px;
+  height: 290px;
+  background-color: white;
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  transform: rotate(-12deg) translate(10px, 20px);
+  z-index: 1;
+}
+
+/*Postkort (ligger foran)*/
+.postcard {
+  position: absolute;
+  width: 400px;
+  height: 200px;
+  border: 6px dashed red;
+  background-image: url("images/backgroundForPostcard.png");
+  background-position: center;
+  background-size: 125%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  transform: rotate(-4deg) translate(15px, -10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 3;
+  display: flex;
+}
+
+/* Hover-effekt for postkort så den fremheves og tilter */
+.postcard:hover {
+  transform: rotate(0deg) translate(0, 0) scale(2.2);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+/* Bilde av postkortfrimerke */
+#postcardStamp {
+  width: 40px;
+  height: 30px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+/* Bilde av Aloha bokstaver */
+#alohaHawaiiPic {
+  position: absolute;
+  color: black;
+  top: 100px;
+  left: 70px;
+  width: 95px;
+  height: 55px;
+}
+/* polaroidbilder som representerer hawaii */
+#polaroidPic {
+  position: absolute;
+  width: 115px;
+  height: 75px;
+  left: 90px;
+  bottom: 10px;
+}
+/* en vertikal linje for å seperere postkort i to deler*/
+#verticalStripe {
+  transform: rotate(-90deg) translate(-85px, 95px);
+  font-size: 9px;
+}
+/* teksten med understrek som på et ekte postkort*/
+.horizontalStripeLeft {
+  transform: translate(-10px, -2px);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  font-size: 10px;
+}
+/* tekst og linjer som plasseres på høyre side av postkortet*/
+.horizontalStripeRight {
+  transform: translate(220px, -70px);
+  font-size: 9px;
+}
+/*bilde av pil som sier klikk på flybilett bildet*/
+#arrowPic {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  z-index: 1;
+  top: 175px;
+  left: 30px;
+  transform: rotate(20deg);
+}
+#arrowPic:hover {
+  transform: scale(1.5);
+}
+/*flybilett bilde for å ta deg tilbake til hjemmesiden*/
+#planeTicket {
+  width: 180px;
+  height: 130px;
+  position: absolute;
+  z-index: 1;
+  top: 175px;
+  left: -75px;
+  transform: rotate(20deg);
+}
+#planeTicket:hover {
+  cursor: pointer;
+}
+/*bilde av et surfboard for å gi en hawaiifølelse med animasjoner*/
+#surfBoard {
+  width: 15px;
+  height: 40px;
+  margin-left: 90px;
+  bottom: -30px;
+  position: absolute;
+  animation: floatSurfboard 5s ease-in-out infinite;
+  transition: transform 0.3s ease-in-out;
+}
+@keyframes floatSurfboard {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: rotate(-10deg) translateX(-50%) translateY(-10px);
+  }
+}
+
+/* Palmetre bilde som man kan trykke på for at kokosnøtt faller*/
+.palmTreeContainer {
+  position: absolute;
+  bottom: 5px;
+  right: 20px;
+}
+
+.coconutFallingFromPalmTree input {
+  display: none;
+}
+
+.coconutFallingFromPalmTree img {
+  width: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.coconutFallingFromPalmTree:hover img {
+  transform: scale(1.1);
+}
+
+.fallingCoconut {
+  width: 10px;
+  height: 10px;
+  background: rgb(165, 42, 42);
+  border-radius: 50%;
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 1s ease-in-out;
+}
+
+.coconutFallingFromPalmTree input:checked ~ .fallingCoconut {
+  transform: translate(-50%, 200px);
+  opacity: 1;
+}
+
+/*bilde som man skal trykke på for å heve tekst på postkort*/
+#makeTextBiggerPic img {
+  width: 50px;
+  height: 50px;
+  left: 140px;
+  top: 30px;
+  position: absolute;
+  cursor: pointer;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/*konteiner for hvor fremhevet tekst skal være med lukke åpne funskjon*/
+.textHighlighter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  opacity: 0.9;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 4;
+}
+
+/*hjelp fra chat gpt på å bruke target funksjon*/
+.textHighlighter:target {
+  display: flex;
+}
+/* konteiner for å designe fremhevet tekst */
+.highligterContent {
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 80%;
+}
+/* design på tekst og lister*/
+.highligterContent ul,
+.highligterContent ol {
+  font-size: 8px;
+  color: white;
+  line-height: 1.6;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-left: 10px;
+  margin-left: 0;
+  list-style-position: inside;
+  text-align: right;
+}
+
+.highligterContent li {
+  font-size: 8px;
+  color: white;
+  line-height: 1.6;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-left: 0;
+}
+.highligterContent h3 {
+  font-size: 8px;
+  color: white;
+  line-height: 1.6;
+  font-family: Arial, Helvetica, sans-serif;
+}
+/*lukke knapp for å gjemme igen tekst fremhevingsliste*/
+.closeButton {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(to bottom, rgb(255, 127, 80), rgb(138, 43, 226));
+  padding: 5px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: #555;
+}
